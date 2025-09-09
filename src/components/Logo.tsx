@@ -67,7 +67,7 @@ export default function Logo({
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              stroke="currentColor"
+              stroke="#ffffff"
               strokeWidth="1.5"
               fill="none"
             >
@@ -184,7 +184,7 @@ export default function Logo({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 0.6 }}
                 transition={{ duration: 0.3, delay: 1.4 }}
-                fill="currentColor"
+                fill="#ffffff"
               >
                 <circle cx="12" cy="24" r="0.8"/>
                 <circle cx="32" cy="24" r="0.8"/>
