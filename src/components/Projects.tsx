@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, Calendar, MapPin, Users } from 'lucide-react'
 import Image from 'next/image'
+import { useState } from 'react'
 
 const projects = [
   {
@@ -82,6 +83,8 @@ const projects = [
 const categories = ['All', 'Cultural', 'Corporate', 'Residential', 'Institutional']
 
 export default function Projects() {
+  const [imageErrors, setImageErrors] = useState({} as Record<number, boolean>)
+
   return (
     <section id="projects" className="py-20 bg-gradient-to-br from-slate-50 to-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -138,23 +141,20 @@ export default function Projects() {
             >
               {/* Project Image */}
               <div className="relative h-64 overflow-hidden">
-                <Image 
-                  src={project.image} 
-                  alt={project.title}
-                  fill
-                  className="object-cover transition-transform duration-500 group-hover:scale-110"
-                  onError={(e) => {
-                    // Fallback to placeholder if image doesn't exist
-                    e.currentTarget.style.display = 'none';
-                    const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
-                    if (nextElement) {
-                      nextElement.style.display = 'flex';
-                    }
-                  }}
-                />
-                <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 hidden items-center justify-center">
-                  <span className="text-gray-500 text-sm">Add: {project.image.split('/').pop()}</span>
-                </div>
+                {!imageErrors[project.id] && (
+                  <Image 
+                    src={project.image} 
+                    alt={project.title}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    onError={() => setImageErrors(prev => ({ ...prev, [project.id]: true }))}
+                  />
+                )}
+                {imageErrors[project.id] && (
+                  <div className="w-full h-full bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                    <span className="text-gray-500 text-sm">Add: {project.image.split('/').pop()}</span>
+                  </div>
+                )}
                 <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300" />
                 <div className="absolute top-4 left-4">
                   <span className="bg-white text-gray-900 px-3 py-1 rounded-full text-xs font-medium">

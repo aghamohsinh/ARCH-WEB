@@ -3,24 +3,26 @@
 import { motion } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
 import Image from 'next/image'
+import { useState } from 'react'
 
 export default function Hero() {
+  const [backgroundImageError, setBackgroundImageError] = useState(false)
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Enhanced Hero Background with Image Option */}
       <div className="absolute inset-0 z-0">
         {/* Hero Background Image */}
         <div className="absolute inset-0 z-0">
-          <Image 
-            src="/images/hero-background.png" 
-            alt="Architecture background"
-            fill
-            className="object-cover"
-            onError={(e) => {
-              // Hide image if it doesn't exist, show geometric background instead
-              e.currentTarget.style.display = 'none';
-            }}
-          />
+          {!backgroundImageError && (
+            <Image 
+              src="/images/hero-background.png" 
+              alt="Architecture background"
+              fill
+              className="object-cover"
+              onError={() => setBackgroundImageError(true)}
+            />
+          )}
         </div>
         
         {/* Gradient overlay - More transparent and grey */}

@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import Image from 'next/image'
+import { useState } from 'react'
 
 interface LogoProps {
   className?: string
@@ -18,6 +19,8 @@ export default function Logo({
   textColor = 'text-white',
   useCustomLogo = false  // Changed to false to use SVG by default
 }: LogoProps) {
+  const [logoError, setLogoError] = useState(false)
+  
   const sizeClasses = {
     sm: 'w-12 h-12',
     md: 'w-16 h-16', 
@@ -34,7 +37,7 @@ export default function Logo({
     <div className={`flex items-center gap-3 ${className}`}>
       {/* Logo */}
       <div className={`${sizeClasses[size]} relative`}>
-        {useCustomLogo ? (
+        {useCustomLogo && !logoError ? (
           /* Custom Logo Image */
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
@@ -47,23 +50,13 @@ export default function Logo({
               alt="Vanguard Architecture Logo"
               fill
               className="object-contain"
-              onError={(e) => {
-                // If custom logo fails to load, hide it and show fallback
-                e.currentTarget.style.display = 'none';
-                const parentElement = e.currentTarget.parentElement?.parentElement;
-                if (parentElement) {
-                  const fallbackElement = parentElement.querySelector('.fallback-logo');
-                  if (fallbackElement) {
-                    (fallbackElement as HTMLElement).style.display = 'block';
-                  }
-                }
-              }}
+              onError={() => setLogoError(true)}
             />
           </motion.div>
         ) : null}
         
         {/* Modern Architectural Blueprint Building Logo */}
-        <div className={`fallback-logo w-full h-full ${useCustomLogo ? 'hidden' : 'block'}`}>
+        <div className={`fallback-logo w-full h-full ${useCustomLogo && !logoError ? 'hidden' : 'block'}`}>
           <svg 
             viewBox="0 0 64 48" 
             fill="none" 

@@ -1,11 +1,12 @@
 'use client'
 
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 
 export default function ParallaxImages() {
   const containerRef = useRef(null)
+  const [imageErrors, setImageErrors] = useState({ img1: false, img2: false, img3: false })
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"]
@@ -25,24 +26,20 @@ export default function ParallaxImages() {
             style={{ y: y1 }}
             className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
           >
-            {/* Replace this div with your actual image */}
-            <Image 
-              src="/images/architecture-1.png" 
-              alt="Modern architectural design"
-              fill
-              className="object-cover"
-              onError={(e) => {
-                // Hide image if it doesn't exist, show geometric background instead
-                e.currentTarget.style.display = 'none';
-                const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
-                if (nextElement) {
-                  nextElement.style.display = 'flex';
-                }
-              }}
-            />
-            <div className="w-full h-full bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center">
-              <span className="text-gray-600 text-lg font-medium">Add: architecture-1.png</span>
-            </div>
+            {!imageErrors.img1 && (
+              <Image 
+                src="/images/architecture-1.png" 
+                alt="Modern architectural design"
+                fill
+                className="object-cover"
+                onError={() => setImageErrors(prev => ({ ...prev, img1: true }))}
+              />
+            )}
+            {imageErrors.img1 && (
+              <div className="w-full h-full bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center">
+                <span className="text-gray-600 text-lg font-medium">Add: architecture-1.png</span>
+              </div>
+            )}
           </motion.div>
 
           {/* Image 2 - Fast parallax */}
@@ -50,22 +47,20 @@ export default function ParallaxImages() {
             style={{ y: y2 }}
             className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
           >
-            <Image 
-              src="/images/architecture-2.png" 
-              alt="Contemporary building exterior"
-              fill
-              className="object-cover"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-                const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
-                if (nextElement) {
-                  nextElement.style.display = 'flex';
-                }
-              }}
-            />
-            <div className="w-full h-full bg-gradient-to-br from-blue-300 to-blue-400 flex items-center justify-center">
-              <span className="text-white text-lg font-medium">Add: architecture-2.png</span>
-            </div>
+            {!imageErrors.img2 && (
+              <Image 
+                src="/images/architecture-2.png" 
+                alt="Contemporary building exterior"
+                fill
+                className="object-cover"
+                onError={() => setImageErrors(prev => ({ ...prev, img2: true }))}
+              />
+            )}
+            {imageErrors.img2 && (
+              <div className="w-full h-full bg-gradient-to-br from-blue-300 to-blue-400 flex items-center justify-center">
+                <span className="text-white text-lg font-medium">Add: architecture-2.png</span>
+              </div>
+            )}
           </motion.div>
 
           {/* Image 3 - Medium parallax */}
@@ -73,22 +68,20 @@ export default function ParallaxImages() {
             style={{ y: y3 }}
             className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
           >
-            <Image 
-              src="/images/architecture-3.png" 
-              alt="Interior design showcase"
-              fill
-              className="object-cover"
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-                const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
-                if (nextElement) {
-                  nextElement.style.display = 'flex';
-                }
-              }}
-            />
-            <div className="w-full h-full bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center">
-              <span className="text-gray-700 text-lg font-medium">Add: architecture-3.png</span>
-            </div>
+            {!imageErrors.img3 && (
+              <Image 
+                src="/images/architecture-3.png" 
+                alt="Interior design showcase"
+                fill
+                className="object-cover"
+                onError={() => setImageErrors(prev => ({ ...prev, img3: true }))}
+              />
+            )}
+            {imageErrors.img3 && (
+              <div className="w-full h-full bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center">
+                <span className="text-gray-700 text-lg font-medium">Add: architecture-3.png</span>
+              </div>
+            )}
           </motion.div>
         </div>
       </div>
