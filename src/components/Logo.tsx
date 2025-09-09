@@ -36,7 +36,7 @@ export default function Logo({
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       {/* Logo */}
-      <div className={`${sizeClasses[size]} relative`}>
+      <div className={`${sizeClasses[size]} relative ${textColor}`}>
         {useCustomLogo && !logoError ? (
           /* Custom Logo Image */
           <motion.div
