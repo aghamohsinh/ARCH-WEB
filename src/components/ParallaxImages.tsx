@@ -24,13 +24,14 @@ export default function ParallaxImages() {
           {/* Image 1 - Slow parallax */}
           <motion.div
             style={{ y: y1 }}
-            className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
+            className="relative aspect-[4/3] md:aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl"
           >
             {!imageErrors.img1 && (
               <Image 
                 src="/images/architecture-1.png" 
                 alt="Modern architectural design"
                 fill
+                sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
                 className="object-cover"
                 onError={() => setImageErrors(prev => ({ ...prev, img1: true }))}
               />
@@ -45,13 +46,14 @@ export default function ParallaxImages() {
           {/* Image 2 - Fast parallax */}
           <motion.div
             style={{ y: y2 }}
-            className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
+            className="relative aspect-[4/3] md:aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl"
           >
             {!imageErrors.img2 && (
               <Image 
                 src="/images/architecture-2.png" 
                 alt="Contemporary building exterior"
                 fill
+                sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
                 className="object-cover"
                 onError={() => setImageErrors(prev => ({ ...prev, img2: true }))}
               />
@@ -66,13 +68,14 @@ export default function ParallaxImages() {
           {/* Image 3 - Medium parallax */}
           <motion.div
             style={{ y: y3 }}
-            className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
+            className="relative aspect-[4/3] md:aspect-[16/10] rounded-2xl overflow-hidden shadow-2xl"
           >
             {!imageErrors.img3 && (
               <Image 
                 src="/images/architecture-3.png" 
                 alt="Interior design showcase"
                 fill
+                sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
                 className="object-cover"
                 onError={() => setImageErrors(prev => ({ ...prev, img3: true }))}
               />
@@ -85,16 +88,16 @@ export default function ParallaxImages() {
           </motion.div>
         </div>
       </div>
-
+      
       {/* Floating geometric elements that respond to scroll */}
       <motion.div
         style={{ y: y1, rotate: useTransform(scrollYProgress, [0, 1], [0, 180]) }}
-        className="absolute top-20 left-10 w-32 h-32 border-2 border-blue-500/30 rounded-lg"
+        className="absolute top-20 left-10 w-32 h-32 border-2 border-blue-500/30 rounded-lg hidden sm:block motion-reduce:hidden"
       />
       
       <motion.div
         style={{ y: y2, scale: useTransform(scrollYProgress, [0, 1], [1, 1.5]) }}
-        className="absolute bottom-20 right-10 w-24 h-24 bg-gradient-to-br from-blue-500/20 to-transparent rounded-full"
+        className="absolute bottom-20 right-10 w-24 h-24 bg-gradient-to-br from-blue-500/20 to-transparent rounded-full hidden sm:block motion-reduce:hidden"
       />
     </section>
   )

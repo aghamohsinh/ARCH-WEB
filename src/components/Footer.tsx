@@ -38,7 +38,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="bg-slate-950 text-white">
+    <footer className="bg-slate-950 text-white pb-[env(safe-area-inset-bottom)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
         <div className="py-16 grid lg:grid-cols-4 md:grid-cols-2 gap-12">

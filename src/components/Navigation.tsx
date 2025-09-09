@@ -8,7 +8,7 @@ export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700/50 h-14">
+    <nav className="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-700/50 h-14 pt-[env(safe-area-inset-top)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
         <div className="flex justify-between items-center h-full">
           {/* Logo */}
@@ -23,19 +23,19 @@ export default function Navigation() {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
-            <a href="#projects" className="text-gray-300 hover:text-white transition-colors text-sm">
+            <a href="#projects" className="text-gray-300 hover:text-white transition-colors text-sm md:text-[13px]">
               Projects
             </a>
-            <a href="#contact" className="text-gray-300 hover:text-white transition-colors text-sm">
+            <a href="#contact" className="text-gray-300 hover:text-white transition-colors text-sm md:text-[13px]">
               Contact
             </a>
-            <a href="#services" className="text-gray-300 hover:text-white transition-colors text-sm">
+            <a href="#services" className="text-gray-300 hover:text-white transition-colors text-sm md:text-[13px]">
               Services
             </a>
-            <a href="#about" className="text-gray-300 hover:text-white transition-colors text-sm">
+            <a href="#about" className="text-gray-300 hover:text-white transition-colors text-sm md:text-[13px]">
               About Us
             </a>
-            <a href="#blog" className="text-gray-300 hover:text-white transition-colors text-sm">
+            <a href="#blog" className="text-gray-300 hover:text-white transition-colors text-sm md:text-[13px]">
               Blog
             </a>
           </div>

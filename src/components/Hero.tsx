@@ -9,7 +9,7 @@ export default function Hero() {
   const [backgroundImageError, setBackgroundImageError] = useState(false)
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[100svh] md:min-h-screen flex items-center justify-center overflow-hidden">
       {/* Enhanced Hero Background with Image Option */}
       <div className="absolute inset-0 z-0">
         {/* Hero Background Image */}
@@ -19,6 +19,8 @@ export default function Hero() {
               src="/images/hero-background.png" 
               alt="Architecture background"
               fill
+              priority
+              sizes="100vw"
               className="object-cover"
               onError={() => setBackgroundImageError(true)}
             />
@@ -32,7 +34,7 @@ export default function Hero() {
         <div className="w-full h-full relative overflow-hidden">
           {/* Animated grid pattern */}
           <motion.div 
-            className="absolute inset-0 opacity-15"
+            className="absolute inset-0 opacity-15 hidden sm:block motion-reduce:hidden"
             style={{
               backgroundImage: `
                 linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px),
@@ -53,7 +55,7 @@ export default function Hero() {
           
           {/* Flowing geometric shapes - More subtle */}
           <motion.div 
-            className="absolute top-1/4 left-1/4 w-96 h-96 border border-white/5 rounded-full"
+            className="absolute top-1/4 left-1/4 w-96 h-96 border border-white/5 rounded-full hidden sm:block motion-reduce:hidden"
             animate={{ 
               scale: [1, 1.2, 1],
               rotate: [0, 180, 360],
@@ -67,7 +69,7 @@ export default function Hero() {
           />
           
           <motion.div 
-            className="absolute top-10 right-10 w-64 h-64 bg-gradient-to-br from-gray-500/10 to-transparent rounded-lg"
+            className="absolute top-10 right-10 w-64 h-64 bg-gradient-to-br from-gray-500/10 to-transparent rounded-lg hidden sm:block motion-reduce:hidden"
             animate={{ 
               y: [0, -30, 0],
               rotate: [0, 10, 0],
@@ -81,7 +83,7 @@ export default function Hero() {
           />
           
           <motion.div 
-            className="absolute bottom-20 left-20 w-48 h-48 border-2 border-white/10 rounded-lg"
+            className="absolute bottom-20 left-20 w-48 h-48 border-2 border-white/10 rounded-lg hidden sm:block motion-reduce:hidden"
             animate={{ 
               y: [0, 20, 0],
               rotate: [0, -15, 0]
@@ -95,7 +97,7 @@ export default function Hero() {
           
           {/* Floating architectural lines */}
           <motion.div 
-            className="absolute top-1/3 left-1/2 w-1 h-32 bg-gradient-to-b from-white/30 to-transparent"
+            className="absolute top-1/3 left-1/2 w-1 h-32 bg-gradient-to-b from-white/30 to-transparent hidden sm:block motion-reduce:hidden"
             animate={{ 
               scaleY: [1, 1.5, 1],
               opacity: [0.3, 0.7, 0.3]
@@ -108,7 +110,7 @@ export default function Hero() {
           />
           
           <motion.div 
-            className="absolute bottom-1/3 right-1/3 w-40 h-1 bg-gradient-to-r from-blue-400/30 to-transparent"
+            className="absolute bottom-1/3 right-1/3 w-40 h-1 bg-gradient-to-r from-blue-400/30 to-transparent hidden sm:block motion-reduce:hidden"
             animate={{ 
               scaleX: [1, 1.3, 1],
               opacity: [0.3, 0.6, 0.3]
@@ -122,7 +124,7 @@ export default function Hero() {
           
           {/* Hexagonal pattern overlay */}
           <motion.div 
-            className="absolute inset-0 opacity-10"
+            className="absolute inset-0 opacity-10 hidden sm:block motion-reduce:hidden"
             style={{
               backgroundImage: `
                 radial-gradient(circle at 50% 50%, rgba(255,255,255,0.3) 2px, transparent 2px)
@@ -143,7 +145,7 @@ export default function Hero() {
           
           {/* Dynamic triangular elements */}
           <motion.div 
-            className="absolute top-1/2 left-10"
+            className="absolute top-1/2 left-10 hidden sm:block motion-reduce:hidden"
             animate={{ 
               rotate: [0, 120, 240, 360],
               scale: [1, 0.8, 1.2, 1]
@@ -158,7 +160,7 @@ export default function Hero() {
           </motion.div>
           
           <motion.div 
-            className="absolute bottom-1/4 right-20"
+            className="absolute bottom-1/4 right-20 hidden sm:block motion-reduce:hidden"
             animate={{ 
               rotate: [360, 240, 120, 0],
               scale: [1, 1.3, 0.9, 1]
