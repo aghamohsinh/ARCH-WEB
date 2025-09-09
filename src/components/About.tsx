@@ -43,7 +43,7 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true }}
           >
-            We believe architecture is more than just buildings—it's about crafting spaces
+            We believe architecture is more than just buildings—it&apos;s about crafting spaces
             that inspire and elevate everyday experiences. With a commitment to innovation,
             sustainability, and precision, we bring your ideas to life while enhancing
             functionality and aesthetics. Our team of dedicated architects and designers is here

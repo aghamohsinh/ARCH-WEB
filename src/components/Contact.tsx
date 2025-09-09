@@ -49,7 +49,7 @@ export default function Contact() {
               Ready to start your project?
             </h2>
             <p className="text-lg text-gray-300 mb-8 leading-relaxed">
-              Let's discuss your vision and bring it to life. Our team is ready to provide 
+              Let&apos;s discuss your vision and bring it to life. Our team is ready to provide 
               expert guidance and innovative solutions for your next architectural project.
             </p>
 

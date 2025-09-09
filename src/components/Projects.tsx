@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, Calendar, MapPin, Users } from 'lucide-react'
+import Image from 'next/image'
 
 const projects = [
   {
@@ -137,10 +138,11 @@ export default function Projects() {
             >
               {/* Project Image */}
               <div className="relative h-64 overflow-hidden">
-                <img 
+                <Image 
                   src={project.image} 
                   alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  fill
+                  className="object-cover transition-transform duration-500 group-hover:scale-110"
                   onError={(e) => {
                     // Fallback to placeholder if image doesn't exist
                     e.currentTarget.style.display = 'none';

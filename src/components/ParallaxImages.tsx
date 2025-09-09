@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
+import Image from 'next/image'
 
 export default function ParallaxImages() {
   const containerRef = useRef(null)
@@ -25,10 +26,11 @@ export default function ParallaxImages() {
             className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
           >
             {/* Replace this div with your actual image */}
-            <img 
+            <Image 
               src="/images/architecture-1.png" 
               alt="Modern architectural design"
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
               onError={(e) => {
                 // Hide image if it doesn't exist, show geometric background instead
                 e.currentTarget.style.display = 'none';
@@ -48,10 +50,11 @@ export default function ParallaxImages() {
             style={{ y: y2 }}
             className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
           >
-            <img 
+            <Image 
               src="/images/architecture-2.png" 
               alt="Contemporary building exterior"
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
                 const nextElement = e.currentTarget.nextElementSibling as HTMLElement;
@@ -70,10 +73,11 @@ export default function ParallaxImages() {
             style={{ y: y3 }}
             className="relative h-96 rounded-2xl overflow-hidden shadow-2xl"
           >
-            <img 
+            <Image 
               src="/images/architecture-3.png" 
               alt="Interior design showcase"
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
                 const nextElement = e.currentTarget.nextElementSibling as HTMLElement;

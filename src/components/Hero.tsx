@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, ChevronDown } from 'lucide-react'
+import Image from 'next/image'
 
 export default function Hero() {
   return (
@@ -10,10 +11,11 @@ export default function Hero() {
       <div className="absolute inset-0 z-0">
         {/* Hero Background Image */}
         <div className="absolute inset-0 z-0">
-          <img 
+          <Image 
             src="/images/hero-background.png" 
             alt="Architecture background"
-            className="w-full h-full object-cover"
+            fill
+            className="object-cover"
             onError={(e) => {
               // Hide image if it doesn't exist, show geometric background instead
               e.currentTarget.style.display = 'none';
